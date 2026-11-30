@@ -135,15 +135,51 @@
   .stat .n sup { font-size: .5em; margin-left: 2px; color: var(--violet-l); font-weight: 700; }
   .stat span.l { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; }
 
-  /* ---- contact ---- */
-  .contact { text-align: center; }
-  .contact h2 { margin: 14px auto 34px; font-size: clamp(2.6rem, 8vw, 6.4rem); letter-spacing: -.045em; line-height: .98; font-weight: 700; max-width: 12ch; }
-  .contact h2 .acc { color: var(--violet-l); }
-  .mail { display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px; border-radius: 999px; background: var(--lime); color: #0B0B0E; font-weight: 700; font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: -.01em; border: 0; cursor: pointer; transition: transform .2s; }
-  .mail svg { width: 18px; height: 18px; }
-  .links { display: flex; justify-content: center; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
-  .links a { padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line2); color: var(--muted); font-size: 14px; font-weight: 500; transition: color .3s, border-color .3s, transform .4s var(--spring), background .3s; }
-  .links a:hover { color: #fff; border-color: var(--violet-l); background: rgba(139,92,246,.12); transform: translateY(-3px); }
+  /* ---- testimonials: one big card in the middle with its neighbours fading away at the sides ---- */
+  .tsec { overflow: hidden; }
+  .th { text-align: center; margin: 0 auto 46px; max-width: 640px; }
+  .th h2 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.8vw, 3rem); letter-spacing: -.035em; line-height: 1.08; font-weight: 700; }
+  .th p { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); }
+  .stage { position: relative; height: clamp(430px, 36vw, 470px); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+           -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .tcard { --mx: 50%; position: absolute; left: 0; top: 40px; width: min(540px, 80vw); height: calc(100% - 80px); padding: 30px 34px; border-radius: 26px; overflow: hidden; background: #121420; border: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; justify-content: space-between; will-change: transform, opacity;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.06); transition: border-color .6s, box-shadow .7s, background .6s; }
+  .tcard::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .7s var(--ease);
+                   background: radial-gradient(70% 55% at var(--mx) 120%, rgba(110,110,255,.34), rgba(76,125,255,.14) 50%, transparent 75%); }
+  .tcard > * { position: relative; }
+  .tcard:hover { background: #151826; border-color: rgba(190,205,255,.17); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 22px 54px -26px rgba(100,110,255,.38); }
+  .tcard:hover::before { opacity: 1; }
+  .tcard .qm svg { width: 30px; height: 24px; fill: #6F8FD8; display: block; }
+  .tcard blockquote { margin: 0; font-size: clamp(1.05rem, 1.55vw, 1.3rem); line-height: 1.5; color: #F2F3F8; }
+  .tcard .who { display: flex; align-items: center; gap: 16px; }
+  .tcard .av { width: 54px; height: 54px; border-radius: 50%; background: #1E2233; display: grid; place-items: center; font-weight: 700; font-size: 20px; color: #A9B8E6; flex: none; }
+  .tcard .who b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.01em; } .tcard .who span { color: #8E94A8; font-size: 15px; }
+
+  /* ---- contact: ways to reach me on the left, a message form on the right ---- */
+  .ct { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .ctl h2 { margin: 4px 0 10px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -.035em; line-height: 1.08; font-weight: 700; }
+  .ctl > p { margin: 0 0 28px; color: var(--muted); max-width: 34ch; }
+  .ill { margin: 2px 0 14px; max-width: 320px; } .ill svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ill .fb { animation: bobi 5s ease-in-out infinite; } .ill .fb2 { animation: bobi 4.2s ease-in-out -1.4s infinite; } .ill .sl { animation: slab 7s ease-in-out infinite; } .ill .glw { animation: glw 4s ease-in-out infinite; }
+  .ill .tw { animation: tw 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .ill .plane { animation: tilt 4.2s ease-in-out -1.4s infinite; transform-box: fill-box; transform-origin: center; }
+  .ill .d1, .ill .d2, .ill .d3 { animation: dot 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .ill .d2 { animation-delay: .2s; } .ill .d3 { animation-delay: .4s; }
+  @keyframes bobi { 50% { transform: translateY(-8px); } } @keyframes slab { 50% { transform: translateY(-3px) rotate(1deg); } } @keyframes glw { 0%, 100% { opacity: .5; } 50% { opacity: .2; } }
+  @keyframes tw { 0%, 100% { transform: scale(.6); opacity: .35; } 50% { transform: scale(1); opacity: 1; } } @keyframes tilt { 50% { transform: rotate(-9deg) translateX(2px); } } @keyframes dot { 0%, 100% { transform: scale(.55); opacity: .5; } 50% { transform: scale(1); opacity: 1; } }
+  .ci2 { border-radius: 22px; background: #101016; border: 1px solid var(--line); overflow: hidden; }
+  .ci2 .row { display: flex; align-items: center; gap: 16px; padding: 16px; }
+  .ci2 a.row { transition: background .3s; } .ci2 a.row:hover { background: rgba(255,255,255,.03); } .ci2 .sep { height: 1px; background: var(--line); margin: 0 16px; }
+  .ci2 .ic { width: 34px; height: 34px; display: grid; place-items: center; flex: none; }
+  .ci2 .ic svg { width: 26px; height: 26px; display: block; }
+  .ci2 b { display: block; font-size: 15px; font-weight: 700; } .ci2 .v { display: block; color: var(--muted); font-size: 14px; }
+  .ci2 .go, .ci2 .cp { margin-left: auto; flex: none; color: var(--dim); background: none; border: 0; padding: 8px; display: grid; place-items: center; cursor: pointer; transition: color .3s, transform .4s var(--spring); }
+  .ci2 .go svg, .ci2 .cp svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ci2 .cp:hover, .ci2 a.row:hover .go { color: #fff; } .ci2 a.row:hover .go { transform: translate(2px, -2px); } .ci2 .cp .c2 { display: none; } .ci2 .cp.done .c1 { display: none; } .ci2 .cp.done .c2 { display: block; } .ci2 .cp.done { color: var(--lime); }
+
+  .cf { display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 24px; background: #101016; border: 1px solid var(--line); }
+  .cf input, .cf textarea { width: 100%; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: #16161E; color: var(--text); font: inherit; font-size: 15px; outline: none; transition: border-color .3s; }
+  .cf textarea { flex: 1; min-height: 190px; resize: none; } .cf input::placeholder, .cf textarea::placeholder { color: var(--dim); }
+  .cf input:focus, .cf textarea:focus { border-color: rgba(255,255,255,.32); } .cf .bad { border-color: rgba(255,122,182,.7); }
+  .cf .sub { padding: 17px; border-radius: 14px; border: 0; background: #fff; color: #0B0B0E; font-weight: 700; font-size: 16px; cursor: pointer; transition: background .3s, transform .2s; } .cf .sub:hover { background: #E4E4EC; }
 
   /* ---- play: Blob Hop ---- */
   .arena { position: relative; height: clamp(420px, 58vw, 560px); border-radius: 28px; overflow: hidden; border: 1px solid var(--line2); background: #0D0D12; touch-action: manipulation; cursor: pointer; }
@@ -160,6 +196,17 @@
   .ocard .big { font-size: clamp(3.6rem, 9vw, 5.4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--text); margin: 6px 0 0; }
   .keys { display: flex; justify-content: center; gap: 6px; margin-top: 16px; } .keys span { padding: 4px 10px; border-radius: 8px; background: #22222C; color: var(--dim); font-size: 12px; font-family: 'Space Mono', monospace; }
 
+  /* more games */
+  .gtabs { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .gtabs button { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--muted); font-size: 14px; font-weight: 500; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+  .gtabs button:hover { color: #fff; } .gtabs button.on { background: #fff; color: #0B0B0E; border-color: #fff; }
+  .arena.hide { display: none !important; } .arena.auto { height: auto; min-height: 0; padding: 78px 20px 28px; display: grid; place-items: center; }
+  .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: min(100%, 400px); }
+  .mt { position: relative; aspect-ratio: 1; border: 0; padding: 0; background: none; perspective: 600px; cursor: pointer; }
+  .mt i { position: absolute; inset: 0; border-radius: 16px; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .5s var(--ease), background .3s, border-color .3s; }
+  .mt .bk { background: #1A1A22; border: 1px solid var(--line2); } .mt .bk::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #2C2C37; }
+  .mt .fr { background: #16161E; border: 1px solid var(--line2); transform: rotateY(180deg); } .mt .fr svg { width: 56%; height: 56%; fill: currentColor; }
+  .mt.on .bk { transform: rotateY(-180deg); } .mt.on .fr { transform: rotateY(0); } .mt.ok .fr { border-color: currentColor; background: color-mix(in srgb, currentColor 16%, #101016); }
   footer { margin-top: clamp(70px, 10vw, 130px); padding: 26px 0 34px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   footer a:hover { color: #fff; }
@@ -167,16 +214,20 @@
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---- the intro sits on top, then lifts away ---- */
-  .intro { position: fixed; inset: 0; z-index: 200; background: #000; transition: opacity 1.4s ease, visibility 1.4s; }
-  .intro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .intro { position: fixed; inset: 0; z-index: 200; background: #000; transition: opacity .45s ease, visibility .45s; }
+  .intro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; transform-origin: 50% 46%; transition: transform .55s cubic-bezier(.7,0,.95,.35), filter .55s ease-in, opacity .4s ease-in .14s; }
+  .intro.zoom iframe { transform: scale(3.2); filter: blur(12px); opacity: 0; } .intro.zoom .skip { opacity: 0 !important; animation: none; transition: opacity .2s; }
   .intro.out { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* the site settles into place from slightly zoomed-in, right as the intro flies past */
+  main, .bar { transition: transform .95s var(--ease), opacity .8s var(--ease), filter .8s var(--ease); }
+  body.loading main { transform: scale(1.12); opacity: 0; filter: blur(6px); } body.loading .bar { opacity: 0; }
   .skip { position: absolute; z-index: 2; top: 20px; right: 20px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #A5A5A5; font-size: 12px; opacity: 0; animation: skipIn .8s ease 1.4s forwards; transition: color .3s, border-color .3s; cursor: pointer; }
   .skip:hover { color: #fff; border-color: rgba(255,255,255,.35); }
   @keyframes skipIn { to { opacity: 1; } }
 
   @media (max-width: 860px) {
     .about { grid-template-columns: 1fr; } .pcard { max-width: 360px; }
-    .cs { grid-template-columns: 1fr; } .cc { height: 580px; } .hero { min-height: 56svh; }
+    .cs, .ct { grid-template-columns: 1fr; } .cc { height: 580px; } .hero { min-height: 56svh; }
   }
   @media (max-width: 640px) {
     .mark { width: 40px; height: 40px; } .resume { height: 40px; padding: 0 16px; }
@@ -206,38 +257,100 @@
     <div class="cs" id="cs"></div>
   </div></section>
 
-  <section id="about"><div class="wrap about">
-    <div class="pcard rv"><span>A</span><small class="mono">Your photo here</small>
-      <div class="tg pd"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg><span>Product Designer</span></div>
-      <div class="tg nm"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg><span>Ashika</span></div></div>
-    <div class="copy rv" style="--d:120">
-      <span class="mono">02 — About</span>
-      <h2>Hi, I'm Ashika.</h2>
-      <p class="lead">A product designer turning complex ideas into simple, meaningful digital experiences.</p>
-      <p class="txt">I design at the intersection of technology, people and purpose, building products that feel clear, calm and a little bit delightful. In between projects I tinker with motion, sound and tiny interactions, like the ones on this page.</p>
-      <a class="btn ghost mag" href="#contact" data-link>Let's work together</a>
-      <div class="stats" id="stats">
-        <div class="stat"><div class="n"><b data-to="3">0</b><sup>+</sup></div><span class="l">Years designing</span></div>
-        <div class="stat"><div class="n"><b data-to="24">0</b><sup>+</sup></div><span class="l">Projects shipped</span></div>
-        <div class="stat"><div class="n"><b data-to="4">0</b></div><span class="l">Design systems built</span></div>
-        <div class="stat"><div class="n"><b data-to="6">0</b></div><span class="l">Industries explored</span></div>
+  <section id="about"><div class="wrap">
+    <div class="cap rv"><span>About</span></div>
+    <div class="about">
+      <div class="pcard rv"><span>A</span><small class="mono">Your photo here</small>
+        <div class="tg pd"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg><span>Product Designer</span></div>
+        <div class="tg nm"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg><span>Ashika</span></div></div>
+      <div class="copy rv" style="--d:120">
+        <h2>Hi, I'm Ashika.</h2>
+        <p class="lead">A product designer turning complex ideas into simple, meaningful digital experiences.</p>
+        <p class="txt">I design at the intersection of technology, people and purpose, building products that feel clear, calm and a little bit delightful. In between projects I tinker with motion, sound and tiny interactions, like the ones on this page.</p>
+        <div class="stats" id="stats">
+          <div class="stat"><div class="n"><b data-to="3">0</b><sup>+</sup></div><span class="l">Years designing</span></div>
+          <div class="stat"><div class="n"><b data-to="24">0</b><sup>+</sup></div><span class="l">Projects shipped</span></div>
+          <div class="stat"><div class="n"><b data-to="4">0</b></div><span class="l">Design systems built</span></div>
+          <div class="stat"><div class="n"><b data-to="6">0</b></div><span class="l">Industries explored</span></div>
+        </div>
       </div>
     </div>
   </div></section>
 
-  <section id="contact" class="contact"><div class="wrap">
-    <span class="mono rv" style="color:var(--violet-l)">03 — Contact</span>
-    <h2 class="rv" style="--d:100">Let's make something <span class="acc">good.</span></h2>
-    <div class="rv" style="--d:200"><button class="mail mag" id="mail" data-cursor="Copy"><span id="mailtxt">hello@ashikajain.in</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M3 12V5a2 2 0 012-2h7"/></svg></button></div>
-    <div class="links rv" style="--d:300"><a href="#" data-link>LinkedIn</a><a href="#" data-link>Dribbble</a><a href="#" data-link>Behance</a></div>
+  <section id="testimonials" class="tsec"><div class="wrap">
+    <div class="cap rv"><span>Testimonials</span></div>
+    <div class="th rv"><h2>Kind words from people I've worked with</h2></div>
+  </div>
+  <div class="stage rv" id="stage"></div>
+  </section>
+
+  <section id="contact"><div class="wrap">
+    <div class="cap rv"><span>Contact</span></div>
+    <div class="ct">
+      <div class="ctl rv">
+        <h2>Get in touch</h2>
+        <div class="ill" aria-hidden="true">
+          <svg viewBox="0 0 480 300">
+            <defs>
+              <linearGradient id="gSlab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B2B3A"/><stop offset="1" stop-color="#16161F"/></linearGradient>
+              <linearGradient id="gBub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A4A60"/><stop offset="1" stop-color="#262634"/></linearGradient>
+              <linearGradient id="gDisc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#454A66"/><stop offset="1" stop-color="#262636"/></linearGradient>
+              <filter id="blr" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="10"/></filter>
+            </defs>
+            <ellipse class="glw" cx="250" cy="282" rx="120" ry="12" fill="#7B9BFF" filter="url(#blr)"/>
+            <g transform="rotate(-14 250 175)">
+              <ellipse cx="250" cy="175" rx="218" ry="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.3"/>
+              <g><circle r="9" fill="rgba(185,162,255,.22)"/><circle r="4.5" fill="#D6DCFF"/><animateMotion dur="13s" repeatCount="indefinite" path="M468 175A218 84 0 1 1 32 175A218 84 0 1 1 468 175"/></g>
+              <g><circle r="9" fill="rgba(185,162,255,.22)"/><circle r="4.5" fill="#D6DCFF"/><animateMotion dur="13s" begin="-6.5s" repeatCount="indefinite" path="M468 175A218 84 0 1 1 32 175A218 84 0 1 1 468 175"/></g>
+            </g>
+            <g transform="translate(246 208)"><g class="sl"><g transform="rotate(-10) skewX(-26)"><rect x="-128" y="-34" width="256" height="68" rx="16" fill="url(#gSlab)" stroke="rgba(255,255,255,.2)" stroke-width="1.4"/></g></g></g>
+            <g transform="translate(236 128)"><g class="fb">
+              <g transform="translate(8 9)"><rect x="-62" y="-40" width="124" height="76" rx="24" fill="#191923" stroke="rgba(255,255,255,.1)" stroke-width="1.2"/></g>
+              <rect x="-62" y="-40" width="124" height="76" rx="24" fill="url(#gBub)" stroke="rgba(255,255,255,.3)" stroke-width="1.3"/>
+              <path d="M-16 34L-28 62L10 34z" fill="#32324A" stroke="rgba(255,255,255,.26)" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M26 36Q58 36 61 6" fill="none" stroke="rgba(185,162,255,.5)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle class="d1" cx="-28" cy="-2" r="6" fill="#D5D8E6"/><circle class="d2" cx="0" cy="-2" r="6" fill="#D5D8E6"/><circle class="d3" cx="28" cy="-2" r="6" fill="#D5D8E6"/>
+            </g></g>
+            <g transform="translate(398 84)"><g class="fb2">
+              <ellipse cx="0" cy="10" rx="48" ry="38" fill="#1B1B27"/>
+              <ellipse cx="0" cy="0" rx="48" ry="38" fill="url(#gDisc)" stroke="rgba(255,255,255,.26)" stroke-width="1.3"/>
+              <g class="plane"><path d="M-18 2L20 -14L8 18L1 7z" fill="#CBD6FF"/><path d="M-18 2L1 7L-4 18z" fill="#9FB0EE"/><path d="M1 7L20 -14" stroke="#7B8AC8" stroke-width="1.3" fill="none"/></g>
+            </g></g>
+            <g transform="translate(92 120)"><g class="tw"><path d="M0 -15Q2 -2 15 0Q2 2 0 15Q-2 2 -15 0Q-2 -2 0 -15z" fill="rgba(255,255,255,.55)"/></g></g>
+          </svg>
+        </div>
+        <div class="ci2">
+          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><div><b>Email me</b><span class="v" id="mailtxt">hello@ashikajain.in</span></div><button class="cp" id="copyBtn" type="button" aria-label="Copy email address"><svg class="c1" viewBox="0 0 18 18"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M3 12V5a2 2 0 012-2h7"/></svg><svg class="c2" viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></button></div>
+          <div class="sep"></div>
+          <a class="row" href="#" data-link><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5.6" cy="5.9" r="1.9"/><rect x="3.9" y="9.2" width="3.5" height="11"/><path d="M10 9.2h3.3v1.5c.6-1 1.8-1.8 3.4-1.8 3 0 3.8 1.9 3.8 4.7v6.6h-3.5v-5.9c0-1.3-.3-2.2-1.6-2.2-1.4 0-1.9.9-1.9 2.2v5.9H10z"/></svg></span><div><b>LinkedIn</b><span class="v">Connect with me</span></div><span class="go"><svg viewBox="0 0 14 14"><path d="M3.5 10.5l7-7M4.5 3.5h6v6"/></svg></span></a>
+        </div>
+      </div>
+      <form class="cf rv" id="cform" style="--d:120" novalidate>
+        <input name="name" placeholder="Name" autocomplete="name"><input name="email" type="email" placeholder="Email" autocomplete="email"><textarea name="msg" placeholder="Message"></textarea>
+        <button class="sub" type="submit">Submit</button>
+      </form>
+    </div>
   </div></section>
 
   <section id="play"><div class="wrap">
-    <div class="sh rv"><div><span class="mono">04 — Play</span><h2>Take a little break</h2></div><div class="note hand">beat my score?<svg viewBox="0 0 44 38"><path d="M4 30C14 32 30 26 36 8M36 8l-9 3M36 8l1 10"/></svg></div></div>
-    <div class="arena rv" id="arena" data-cursor-mode="aim">
-      <div class="hud"><span class="chip">Score <b id="score">0</b></span><span class="chip hint" id="hint">Click · tap · space to hop</span><span class="chip">Best <b id="best">0</b></span></div>
-      <canvas id="game"></canvas>
-      <div class="over" id="over"><div class="ocard"><div class="mono" id="oh">Blob Hop</div><div class="big" id="bigscore" hidden></div><h3 id="otitle">Squeeze through the gaps</h3><p id="otext">Hop between the bars. Every gap you pass plays a note, so a long run turns into a tune.</p><button class="btn pri" id="start" data-link>Play</button><div class="keys"><span>click</span><span>tap</span><span>space</span></div></div></div>
+    <div class="cap rv"><span>Play</span></div>
+    <div class="games rv" id="games">
+      <div class="gtabs" id="gtabs"><button data-g="0" class="on">Blob Hop</button><button data-g="1">Stack</button><button data-g="2">Memory</button></div>
+      <div class="arena" id="arena">
+        <div class="hud"><span class="chip">Score <b id="score">0</b></span><span class="chip hint" id="hint">Click · tap · space to hop</span><span class="chip">Best <b id="best">0</b></span></div>
+        <canvas id="game"></canvas>
+        <div class="over" id="over"><div class="ocard"><div class="mono" id="oh">Blob Hop</div><div class="big" id="bigscore" hidden></div><h3 id="otitle">Squeeze through the gaps</h3><p id="otext">Hop between the bars. Every gap you pass plays a note, so a long run turns into a tune.</p><button class="btn pri" id="start" data-link>Play</button><div class="keys"><span>click</span><span>tap</span><span>space</span></div></div></div>
+      </div>
+      <div class="arena hide" id="arena2">
+        <div class="hud"><span class="chip">Height <b id="score2">0</b></span><span class="chip hint">Click · tap · space to drop</span><span class="chip">Best <b id="best2">0</b></span></div>
+        <canvas id="g2"></canvas>
+        <div class="over" id="over2"><div class="ocard"><div class="mono" id="oh2">Stack</div><div class="big" id="big2" hidden></div><h3 id="ot2">Build the tallest tower</h3><p id="ox2">Drop each block so it lines up with the one below. Whatever hangs over is cut off, so the tower gets thinner. Land it perfectly to keep your width.</p><button class="btn pri" id="start2" data-link>Play</button><div class="keys"><span>click</span><span>tap</span><span>space</span></div></div></div>
+      </div>
+      <div class="arena hide auto" id="arena3">
+        <div class="hud"><span class="chip">Moves <b id="moves3">0</b></span><span class="chip"><b id="time3">0s</b></span><span class="chip">Best <b id="best3">–</b></span></div>
+        <div class="mgrid" id="mgrid"></div>
+        <div class="over" id="over3"><div class="ocard"><div class="mono" id="oh3">Memory</div><div class="big" id="big3" hidden></div><h3 id="ot3">Match the pairs</h3><p id="ox3">Flip two cards at a time and find all eight pairs in as few moves as you can.</p><button class="btn pri" id="start3" data-link>Play</button></div></div>
+      </div>
     </div>
   </div></section>
 </main>
@@ -264,9 +377,10 @@
   /* ------------------------------------------------ intro, then the page */
   let ended = false;
   function ready() { document.body.classList.remove('loading'); document.body.classList.add('ready'); }
-  function endIntro() { if (ended) return; ended = true; const el = $('#intro'); el.classList.add('out'); ready(); setTimeout(() => el.remove(), 1600); }
+  const forceTop = () => { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  function endIntro() { if (ended) return; ended = true; const el = $('#intro'); forceTop(); el.classList.add('zoom'); setTimeout(() => { forceTop(); el.classList.add('out'); ready(); }, 160); setTimeout(() => el.remove(), 1100); }
   if (params.get('intro') === '0') { $('#intro').remove(); ended = true; requestAnimationFrame(() => requestAnimationFrame(ready)); }
-  else { addEventListener('message', e => { if (e.data === 'intro:complete') setTimeout(endIntro, 1500); }); $('#skip').addEventListener('click', endIntro); setTimeout(endIntro, 16000); }
+  else { forceTop(); addEventListener('load', forceTop); addEventListener('message', e => { if (e.data === 'intro:complete') setTimeout(endIntro, 250); }); $('#skip').addEventListener('click', endIntro); setTimeout(endIntro, 16000); }
 
   /* ------------------------------------------------ background: very fine grid lines; a few cells glow faintly now and then and a thin light runs along a line */
   const gcv = $('#grid'), gx = gcv.getContext('2d'), CS = 56; let GW0 = 0, GH0 = 0, cells = [], streaks = [], nextCell = 0, nextStreak = 2;
@@ -332,6 +446,30 @@
     requestAnimationFrame(frame);
   })();
 
+  /* testimonials (placeholder words, to be replaced with real quotes): the cards drift past on their own; the one in the middle is brightest; hover slows them to a stop */
+  { const Q = [0, 1, 2].map(() => ({ q: 'A short, honest line from someone you have worked with goes here, about how it felt to work with you and what changed.', n: 'Name Surname', r: 'Role, Company' })), N = 9, stage = $('#stage');
+    stage.insertAdjacentHTML('beforeend', Array.from({ length: N }, (_, k) => { const t = Q[k % Q.length]; return `<figure class="tcard"><div class="qm"><svg viewBox="0 0 28 22"><path d="M0 22V11C0 4.6 3.6.8 10 0l1 3.2C7.4 4 5.8 5.8 5.6 9H11v13zM15 22V11c0-6.4 3.6-10.2 10-11l1 3.2c-3.6.8-5.2 2.6-5.4 5.8H26v13z"/></svg></div><blockquote>“${t.q}”</blockquote><figcaption class="who"><span class="av">${t.n[0]}</span><div><b>${t.n}</b><span>${t.r}</span></div></figcaption></figure>`; }).join(''));
+    const cards = $$('#stage .tcard'); let off = 0, speed = reduced ? 0 : 58, goal = speed, vel = 0, drag = false, lastX = 0, vis = true, cw = 420, step = 448, total = 4032, lt2 = 0;
+    const measure = () => { cw = cards[0].offsetWidth; step = cw + 28; total = N * step; }; measure(); addEventListener('resize', measure); addEventListener('load', measure);
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') goal = 0; }); stage.addEventListener('pointerleave', () => { goal = reduced ? 0 : 58; });
+    stage.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; vel = 0; }); addEventListener('pointerup', () => { drag = false; });
+    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; off -= dx; vel = -dx; });
+    cards.forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); }));
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(stage);
+    (function loop(now) { requestAnimationFrame(loop); const dt = Math.min((now - lt2) / 1000, .05) || .016; lt2 = now; if (!vis || document.hidden) return;
+      speed += (goal - speed) * Math.min(1, dt * 3); if (!drag) { off += speed * dt + vel; vel *= .94; if (Math.abs(vel) < .02) vel = 0; }
+            cards.forEach((c, i) => { const x = ((((i * step - off) % total) + total) % total) - step;
+        c.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; }); })(0); }
+
+  /* contact: copy the email, and the form opens your email app with the message filled in */
+  { const mail = 'hello@ashikajain.in', toast = $('#toast'), say = t => { toast.textContent = t; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2400); };
+    $('#copyBtn').addEventListener('click', () => { try { navigator.clipboard.writeText(mail); } catch (e) {} const b = $('#copyBtn'); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800); say('Email copied — say hi!'); });
+    const f = $('#cform'); f.addEventListener('submit', e => { e.preventDefault(); const nm = f.name.value.trim(), em = f.email.value.trim(), msg = f.msg.value.trim(); let ok = true;
+      [[f.name, nm], [f.email, /\S+@\S+\.\S+/.test(em)], [f.msg, msg]].forEach(([el, v]) => { const bad = !v; el.classList.toggle('bad', bad); if (bad) ok = false; });
+      if (!ok) { say('Please fill in all three fields'); return; }
+      say('Opening your email app…'); location.href = `mailto:${mail}?subject=${encodeURIComponent('Hello from ' + nm)}&body=${encodeURIComponent(msg + '\n\n— ' + nm + ' (' + em + ')')}`; });
+    f.addEventListener('input', e => e.target.classList.remove('bad')); }
+
   /* the case study cards get a fine dot texture that follows the pointer */
   $$('.cc').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
 
@@ -363,7 +501,6 @@
   addEventListener('resize', () => moveHl(curLink));
   addEventListener('scroll', () => { if (scrollY < innerHeight * .4) { curLink = null; links.forEach(a => a.classList.remove('on')); moveHl(null); } }, { passive: true });
 
-  $('#mail').addEventListener('click', () => { const t = $('#mailtxt').textContent; try { navigator.clipboard.writeText(t); } catch (e) {} const el = $('#toast'); el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); });
   if (fine && !reduced) $$('.mag').forEach(b => {
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
     b.addEventListener('pointerleave', () => { b.style.transition = 'transform .6s cubic-bezier(.3,1.5,.5,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 600); });
@@ -379,7 +516,7 @@
   let GW = 0, GH = 0, K = 1;
   const G = { mode: 'idle', y: 0, vy: 0, x: 0, t: 0, score: 0, best: parseInt(ls.get('best2') || '0', 10) || 0, pipes: [], parts: [], pops: [], bub: [], vis: false, last: 0, sq: 1, shake: 0, dieAt: 0, n: 0 };
   $('#best').textContent = G.best;
-  function sizeGame() { const d = Math.min(devicePixelRatio || 1, 2), r = arena.getBoundingClientRect(); GW = r.width; GH = r.height; K = GH / 520; gc.width = GW * d; gc.height = GH * d; g.setTransform(d, 0, 0, d, 0, 0); G.x = GW * (GW < 600 ? .24 : .22);
+  function sizeGame() { const d = Math.min(devicePixelRatio || 1, 2), r = arena.getBoundingClientRect(); if (!r.width) return; GW = r.width; GH = r.height; K = GH / 520; gc.width = GW * d; gc.height = GH * d; g.setTransform(d, 0, 0, d, 0, 0); G.x = GW * (GW < 600 ? .24 : .22);
     G.bub = Array.from({ length: 10 }, () => ({ x: Math.random() * GW, y: Math.random() * GH, r: (12 + Math.random() * 40) * K, v: .15 + Math.random() * .5 })); if (G.mode === 'idle') G.y = GH / 2; }
   sizeGame(); addEventListener('resize', sizeGame);
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
@@ -393,7 +530,6 @@
   const act = () => { if (G.mode === 'play') hop(); else if (G.mode === 'idle' || G.mode === 'over') begin(); };
   $('#start').addEventListener('click', e => { e.stopPropagation(); begin(); });
   arena.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; if (G.mode === 'play') hop(); });
-  addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'ArrowUp') && G.vis && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); act(); } });
   new IntersectionObserver(es => { G.vis = es[0].isIntersecting; }, { threshold: .3 }).observe(arena);
   const WORDS = ['nice!', 'smooth', 'wow', 'on fire', 'unreal', 'legend'];
   function gloop(now) {
@@ -424,6 +560,79 @@
     g.restore();
   }
   requestAnimationFrame(gloop);
+
+  /* ================= more games ================= */
+  const showOver = (n, o) => { $('#oh' + n).textContent = o.label; const b = $('#big' + n); b.hidden = o.big == null; if (o.big != null) b.textContent = o.big; $('#ot' + n).textContent = o.title; $('#ox' + n).textContent = o.text; $('#start' + n).textContent = o.btn || 'Play'; $('#over' + n).classList.remove('off'); };
+  const hideOver = n => $('#over' + n).classList.add('off');
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* ---- Stack ---- */
+  const a2 = $('#arena2'), c2 = $('#g2'), x2 = c2.getContext('2d');
+  let W2 = 0, H2 = 0, K2 = 1, w0 = 200;
+  const S2 = { mode: 'idle', layers: [], cur: null, fall: [], pops: [], rings: [], score: 0, best: parseInt(ls.get('best_stack') || '0', 10) || 0, perf: 0, t: 0, vis: false, last: 0, cam: 0, dir: 1 };
+  $('#best2').textContent = S2.best;
+  const BH = () => 28 * K2, ly = i => H2 - 84 * K2 - (i - S2.cam) * BH();
+  const rr2 = (x, y, w, h, r) => { x2.beginPath(); x2.moveTo(x + r, y); x2.arcTo(x + w, y, x + w, y + h, r); x2.arcTo(x + w, y + h, x, y + h, r); x2.arcTo(x, y + h, x, y, r); x2.arcTo(x, y, x + w, y, r); x2.closePath(); };
+  function spawnCur() { const last = S2.layers[S2.layers.length - 1]; S2.dir = -S2.dir; S2.cur = { x: S2.dir > 0 ? 0 : W2 - last.w, w: last.w, col: POP[S2.layers.length % POP.length] }; }
+  function reset2() { S2.layers = [{ x: W2 / 2 - w0 / 2, w: w0, col: POP[0] }]; S2.score = 0; S2.perf = 0; S2.cam = 0; S2.fall = []; S2.pops = []; S2.rings = []; S2.dir = 1; spawnCur(); $('#score2').textContent = 0; }
+  function size2() { const r = a2.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio || 1, 2); W2 = r.width; H2 = r.height; K2 = H2 / 520; c2.width = W2 * d; c2.height = H2 * d; x2.setTransform(d, 0, 0, d, 0, 0); w0 = Math.min(W2 * .4, 260 * K2); if (S2.mode === 'idle') reset2(); }
+  function begin2() { reset2(); S2.mode = 'play'; hideOver(2); }
+  function drop2() {
+    const last = S2.layers[S2.layers.length - 1], c = S2.cur, L = Math.max(last.x, c.x), R = Math.min(last.x + last.w, c.x + c.w), ov = R - L, y = ly(S2.layers.length);
+    if (ov <= 2 * K2) { S2.fall.push({ x: c.x, w: c.w, y, vy: 0, col: c.col, rot: 0, vr: S2.dir * 1.6, a: 1 }); S2.cur = null; S2.mode = 'dead'; tone(190, .16, .45, 60);
+      setTimeout(() => { const nb = S2.score > S2.best; if (nb) { S2.best = S2.score; ls.set('best_stack', S2.best); } $('#best2').textContent = S2.best; S2.mode = 'over'; showOver(2, { label: nb && S2.score > 0 ? 'New best!' : 'Game over', big: S2.score, title: S2.score < 6 ? 'Warm-up round' : S2.score < 16 ? 'Getting tall' : S2.score < 30 ? 'Skyscraper energy' : 'Absolute legend', text: `Your best is ${S2.best}. One more go?`, btn: 'Play again' }); }, 650); return; }
+    let nx = c.x, nw = c.w; const off = Math.abs(c.x - last.x);
+    if (off < 6 * K2) { nx = last.x; nw = last.w; S2.perf++; S2.rings.push({ x: nx, w: nw, y, t: 0 }); if (S2.perf >= 3) nw = Math.min(nw + 6 * K2, w0); if (S2.perf === 3) S2.pops.push({ x: W2 / 2, y: y - 20 * K2, t: 0, w: 'perfect!' }); tone(PENT[(S2.score + 4) % 10] * 2, .06, .5); }
+    else { S2.perf = 0; const cut = c.x < last.x ? { x: c.x, w: last.x - c.x } : { x: last.x + last.w, w: c.x + c.w - (last.x + last.w) }; S2.fall.push({ x: cut.x, w: cut.w, y, vy: 0, col: c.col, rot: 0, vr: c.x < last.x ? -1.4 : 1.4, a: 1 }); nx = L; nw = ov; note(S2.score); }
+    S2.layers.push({ x: nx, w: nw, col: c.col }); S2.score++; $('#score2').textContent = S2.score; spawnCur(); S2.cur.w = nw; if (S2.dir < 0) S2.cur.x = W2 - nw;
+  }
+  const act2 = () => { if (S2.mode === 'play') drop2(); else if (S2.mode === 'idle' || S2.mode === 'over') begin2(); };
+  $('#start2').addEventListener('click', e => { e.stopPropagation(); begin2(); }); a2.addEventListener('pointerdown', e => { if (!e.target.closest('button') && S2.mode === 'play') drop2(); });
+  new IntersectionObserver(es => { S2.vis = es[0].isIntersecting; }, { threshold: .3 }).observe(a2);
+  function loop2(now) {
+    requestAnimationFrame(loop2); if (!S2.vis || document.hidden || !W2) { S2.last = now; return; } const dt = Math.min((now - S2.last) / 1000, .04) || .016; S2.last = now; S2.t += dt;
+    if (S2.cur && (S2.mode === 'play' || S2.mode === 'idle' || S2.mode === 'over')) { const sp = S2.mode === 'play' ? (190 + Math.min(S2.score * 7, 280)) * K2 : 150 * K2; S2.cur.x += S2.dir * sp * dt; if (S2.cur.x < 0) { S2.cur.x = 0; S2.dir = 1; } if (S2.cur.x > W2 - S2.cur.w) { S2.cur.x = W2 - S2.cur.w; S2.dir = -1; } }
+    S2.cam += (Math.max(0, S2.layers.length - 7) - S2.cam) * Math.min(1, dt * 4);
+    x2.clearRect(0, 0, W2, H2); x2.fillStyle = 'rgba(255,255,255,.07)'; x2.font = `700 ${150 * K2}px Satoshi, sans-serif`; x2.textAlign = 'center'; if (S2.mode !== 'idle') x2.fillText(S2.score, W2 / 2, H2 * .6);
+    S2.layers.forEach((L, i) => { const y = ly(i); if (y > H2 + BH() || y < -BH()) return; x2.fillStyle = L.col; rr2(L.x, y, L.w, BH() - 3 * K2, 6 * K2); x2.fill(); });
+    if (S2.cur) { x2.fillStyle = S2.cur.col; rr2(S2.cur.x, ly(S2.layers.length), S2.cur.w, BH() - 3 * K2, 6 * K2); x2.fill(); }
+    for (let i = S2.fall.length - 1; i >= 0; i--) { const f = S2.fall[i]; f.vy += 1700 * K2 * dt; f.y += f.vy * dt; f.rot += f.vr * dt; f.a -= dt * .9; if (f.a <= 0 || f.y > H2 + 80) { S2.fall.splice(i, 1); continue; } x2.save(); x2.globalAlpha = Math.max(0, f.a); x2.translate(f.x + f.w / 2, f.y + BH() / 2); x2.rotate(f.rot); x2.fillStyle = f.col; rr2(-f.w / 2, -BH() / 2, f.w, BH() - 3 * K2, 6 * K2); x2.fill(); x2.restore(); }
+    for (let i = S2.rings.length - 1; i >= 0; i--) { const r = S2.rings[i]; r.t += dt; if (r.t > .6) { S2.rings.splice(i, 1); continue; } const k = r.t / .6; x2.globalAlpha = 1 - k; x2.strokeStyle = '#fff'; x2.lineWidth = 2; rr2(r.x - k * 10 * K2, ly(S2.layers.length - 1) - k * 8 * K2, r.w + k * 20 * K2, BH() - 3 * K2 + k * 16 * K2, 8 * K2); x2.stroke(); x2.globalAlpha = 1; }
+    for (let i = S2.pops.length - 1; i >= 0; i--) { const p = S2.pops[i]; p.t += dt; if (p.t > 1) { S2.pops.splice(i, 1); continue; } x2.globalAlpha = 1 - p.t; x2.fillStyle = BLOB; x2.font = `700 ${36 * K2}px Caveat, cursive`; x2.textAlign = 'center'; x2.fillText(p.w, p.x, p.y - p.t * 40 * K2); x2.globalAlpha = 1; }
+  }
+  requestAnimationFrame(loop2); addEventListener('resize', size2);
+
+  /* ---- Memory ---- */
+  const SHAPES = ['<circle cx="20" cy="20" r="13"/>', '<rect x="8" y="8" width="24" height="24" rx="5"/>', '<path d="M20 7L34 32H6z"/>', '<path d="M20 5l15 15-15 15L5 20z"/>', '<circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="6"/>', '<path d="M16 6h8v10h10v8H24v10h-8V24H6v-8h10z"/>', '<path d="M6 27a14 14 0 0128 0z"/>', '<rect x="5" y="14" width="30" height="12" rx="6"/>'];
+  const MCOL = ['#8B5CF6', '#FF7AB6', '#4C7DFF', '#B6F23A', '#FFE58A', '#FF9A3C', '#5EEAD4', '#F5F5F5'];
+  const mg = $('#mgrid'), M = { open: [], lock: false, moves: 0, matched: 0, t0: 0, timer: 0, run: false, best: parseInt(ls.get('best_mem') || '0', 10) || 0 };
+  $('#best3').textContent = M.best || '–';
+  function buildMem() { mg.innerHTML = shuffle(SHAPES.flatMap((_, i) => [i, i])).map(s => `<button class="mt" data-s="${s}" aria-label="card"><i class="bk"></i><i class="fr" style="color:${MCOL[s]}"><svg viewBox="0 0 40 40">${SHAPES[s]}</svg></i></button>`).join(''); }
+  function begin3() { buildMem(); M.open = []; M.lock = false; M.moves = 0; M.matched = 0; M.t0 = 0; clearInterval(M.timer); M.run = true; $('#moves3').textContent = 0; $('#time3').textContent = '0s'; hideOver(3); }
+  mg.addEventListener('click', e => {
+    const t = e.target.closest('.mt'); if (!t || M.lock || !M.run || t.classList.contains('on')) return;
+    if (!M.t0) { M.t0 = performance.now(); M.timer = setInterval(() => { $('#time3').textContent = Math.floor((performance.now() - M.t0) / 1000) + 's'; }, 250); }
+    t.classList.add('on'); tone(480 + Math.random() * 60, .04, .1, 620); M.open.push(t);
+    if (M.open.length === 2) { M.moves++; $('#moves3').textContent = M.moves; const [a, b] = M.open;
+      if (a.dataset.s === b.dataset.s) { a.classList.add('ok'); b.classList.add('ok'); M.matched++; M.open = []; note(M.matched - 1); if (M.matched === 8) setTimeout(win3, 500); }
+      else { M.lock = true; setTimeout(() => { a.classList.remove('on'); b.classList.remove('on'); M.open = []; M.lock = false; }, 750); } }
+  });
+  function win3() { clearInterval(M.timer); M.run = false; const secs = Math.floor((performance.now() - M.t0) / 1000), nb = !M.best || M.moves < M.best; if (nb) { M.best = M.moves; ls.set('best_mem', M.best); } $('#best3').textContent = M.best;
+    showOver(3, { label: nb ? 'New best!' : 'Cleared', big: M.moves, title: M.moves <= 10 ? 'Photographic memory' : M.moves <= 16 ? 'Nicely done' : 'Got there in the end', text: `${M.moves} moves in ${secs}s. Your best is ${M.best} moves.`, btn: 'Play again' }); }
+  $('#start3').addEventListener('click', e => { e.stopPropagation(); begin3(); }); buildMem();
+
+  /* ---- the game switcher ---- */
+  const ARENAS = ['#arena', '#arena2', '#arena3']; let gi = 0;
+  function resetGame(i) {
+    if (i === 0) { G.mode = 'idle'; G.pipes = []; G.parts = []; G.pops = []; $('#score').textContent = 0; $('#oh').textContent = 'Blob Hop'; $('#bigscore').hidden = true; $('#otitle').textContent = 'Squeeze through the gaps'; $('#otext').textContent = 'Hop between the bars. Every gap you pass plays a note, so a long run turns into a tune.'; $('#start').textContent = 'Play'; over.classList.remove('off'); }
+    if (i === 1) { S2.mode = 'idle'; size2(); reset2(); showOver(2, { label: 'Stack', big: null, title: 'Build the tallest tower', text: 'Drop each block so it lines up with the one below. Whatever hangs over is cut off, so the tower gets thinner. Land it perfectly to keep your width.' }); }
+    if (i === 2) { clearInterval(M.timer); M.run = false; buildMem(); $('#moves3').textContent = 0; $('#time3').textContent = '0s'; showOver(3, { label: 'Memory', big: null, title: 'Match the pairs', text: 'Flip two cards at a time and find all eight pairs in as few moves as you can.' }); }
+  }
+  function showGame(i) { ARENAS.forEach((sel, k) => $(sel).classList.toggle('hide', k !== i)); $$('#gtabs button').forEach((b, k) => b.classList.toggle('on', k === i)); gi = i; ls.set('game', i); resetGame(i); requestAnimationFrame(() => { sizeGame(); size2(); }); }
+  $$('#gtabs button').forEach((b, k) => b.addEventListener('click', () => showGame(k)));
+  addEventListener('keydown', e => { if ((e.code !== 'Space' && e.code !== 'ArrowUp') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (gi === 0 && G.vis) { e.preventDefault(); act(); } else if (gi === 1 && S2.vis) { e.preventDefault(); act2(); } });
+  { const saved = parseInt(ls.get('game') || '0', 10); if (saved > 0 && saved < 3) showGame(saved); }
 })();
 </script>
 </body>
