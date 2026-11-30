@@ -106,7 +106,7 @@
   .cc p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 34ch; }
   .cc .rd { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 18px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.08); font-size: 14px; font-weight: 500; transition: background .3s; }
   .cc .rd svg { width: 13px; height: 13px; transition: transform .4s var(--spring); } .cc:hover .rd { background: rgba(255,255,255,.14); } .cc:hover .rd svg { transform: translateX(3px); }
-  .dev { z-index: 1; position: absolute; left: 50%; bottom: -44px; height: 56%; width: auto; aspect-ratio: 9 / 19; border-radius: 34px; background: #0B0B10; border: 5px solid #22222C; padding: 14px 12px; transform: translateX(-50%); transition: transform .7s var(--ease); }
+  .dev { z-index: 1; position: absolute; left: 50%; top: 226px; bottom: -44px; width: auto; aspect-ratio: 9 / 19; border-radius: 34px; background: #0B0B10; border: 5px solid #22222C; padding: 14px 12px; transform: translateX(-50%); transition: transform .7s var(--ease); }
   .cc:hover .dev { transform: translateX(-50%) translateY(-8px); }
   .dev .nt { display: block; width: 34%; height: 8px; border-radius: 6px; background: #1D1D26; margin: 0 auto 14px; }
   .dev .hd { display: block; height: 34%; border-radius: 14px; background: var(--c); margin-bottom: 10px; }
@@ -114,15 +114,15 @@
   .dev em { display: block; height: 26px; border-radius: 999px; background: rgba(255,255,255,.1); margin-top: 10px; }
 
   /* ---- about: a portrait card with two floating name tags on the left; the story and animated numbers on the right ---- */
-  .about { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .pcard { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; border: 1px solid var(--line2); background: var(--surface2); display: grid; place-items: center; overflow: hidden; }
-  .pcard > span { font-size: clamp(6rem, 16vw, 11rem); font-weight: 700; letter-spacing: -.06em; color: var(--violet-l); opacity: .9; }
-  .pcard small { position: absolute; bottom: 16px; left: 18px; color: var(--dim); }
+  .about { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: stretch; }
+  .pcard { position: relative; min-height: 340px; border-radius: 28px; border: 1px solid var(--line2); background: var(--surface2); overflow: hidden; }
+  /* one photo, shown at its natural sharpness with no extra zoom; the crop keeps her head and hands in frame */
+  .pcard .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .tg { position: absolute; z-index: 2; animation: tgf 7s ease-in-out infinite; }
   .tg span { display: block; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; color: #fff; }
   .tg svg { position: absolute; width: 18px; height: 18px; fill: #fff; }
-  .tg.pd { left: 8%; top: 66%; } .tg.pd span { background: #101016; border: 1.5px solid #fff; } .tg.pd svg { right: -12px; top: -12px; transform: rotate(90deg); }
-  .tg.nm { right: 9%; top: 30%; animation-delay: -3.5s; } .tg.nm span { background: var(--violet); } .tg.nm svg { left: -12px; top: -12px; }
+  .tg.pd { left: 8%; top: 66%; } .tg.pd span { background: var(--yellow); color: #0B0B0E; } .tg.pd svg { right: -12px; top: -12px; transform: rotate(90deg); fill: var(--yellow); }
+  .tg.nm { right: 7%; top: 9%; animation-delay: -3.5s; } .tg.nm span { background: var(--violet); } .tg.nm svg { left: -12px; top: -12px; }
   @keyframes tgf { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(7px, -9px); } }
   .about .copy .mono { color: var(--violet-l); }
   .about h2 { margin: 12px 0 14px; font-size: clamp(2rem, 4.2vw, 3.2rem); letter-spacing: -.035em; line-height: 1.05; font-weight: 700; }
@@ -149,11 +149,60 @@
   .tcard > * { position: relative; }
   .tcard:hover { background: #151826; border-color: rgba(190,205,255,.17); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 22px 54px -26px rgba(100,110,255,.38); }
   .tcard:hover::before { opacity: 1; }
+  /* the same fine dot texture as the case-study cards, following the pointer */
+  .tcard > .tx { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); background-image: radial-gradient(circle, rgb(168,184,255) 1.1px, transparent 1.7px); background-size: 9px 9px;
+                 -webkit-mask-image: radial-gradient(240px circle at var(--px, 50%) var(--py, 75%), #000, transparent 70%); mask-image: radial-gradient(240px circle at var(--px, 50%) var(--py, 75%), #000, transparent 70%); }
+  .tcard:hover > .tx { opacity: .5; }
   .tcard .qm svg { width: 30px; height: 24px; fill: #6F8FD8; display: block; }
   .tcard blockquote { margin: 0; font-size: clamp(1.05rem, 1.55vw, 1.3rem); line-height: 1.5; color: #F2F3F8; }
   .tcard .who { display: flex; align-items: center; gap: 16px; }
   .tcard .av { width: 54px; height: 54px; border-radius: 50%; background: #1E2233; display: grid; place-items: center; font-weight: 700; font-size: 20px; color: #A9B8E6; flex: none; }
   .tcard .who b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.01em; } .tcard .who span { color: #8E94A8; font-size: 15px; }
+
+  /* ---- clients: a wrapping cloud of brand pills, so it stays compact however many there are. Hover one and a little browser window follows the pointer; click to open their site ---- */
+  .crh { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(26px, 4.5vw, 46px); }
+  .crh h2 { margin: 0; font-size: clamp(1.9rem, 3.8vw, 3rem); letter-spacing: -.035em; line-height: 1.08; font-weight: 700; max-width: 15em; }
+  .crh .tidy { margin-left: auto; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: color .3s, background .3s; }
+  .crh .tidy:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .crh.c { justify-content: center; text-align: center; }
+  .crh.c h2 { max-width: none; }
+  /* one single line of logos that drifts past on its own (like the testimonials); hover slows it to a stop, click opens the site */
+  .cmq { overflow: hidden; padding: 8px 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .ctrack { display: flex; gap: 14px; width: max-content; will-change: transform; }
+  .cl { flex: none; display: inline-flex; align-items: center; gap: 14px; padding: 10px 26px 10px 10px; border-radius: 999px; border: 1px solid var(--line2); background: #101016; font-size: clamp(1.1rem, 1.9vw, 1.45rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; -webkit-user-drag: none; transition: transform .5s var(--spring), background .35s, border-color .35s, opacity .35s; }
+  .cl .lg { width: 46px; height: 46px; border-radius: 50%; background: var(--c); display: grid; place-items: center; font-size: 19px; color: #fff; letter-spacing: 0; transition: transform .5s var(--spring); }
+  .cl:hover { transform: translateY(-4px) rotate(-1.5deg); background: color-mix(in srgb, var(--c) 16%, #101016); border-color: color-mix(in srgb, var(--c) 65%, #fff); }
+  .cl:hover .lg { transform: scale(1.12) rotate(8deg); }
+  .ctrack:hover .cl:not(:hover) { opacity: .42; }
+  .cpv { position: fixed; z-index: 90; left: 0; top: 0; width: 250px; pointer-events: none; opacity: 0; scale: .86; transition: opacity .25s, scale .45s var(--spring); border-radius: 16px; background: #101016; border: 1px solid var(--line2); overflow: hidden; will-change: transform; }
+  .cpv.on { opacity: 1; scale: 1; }
+  .cpv .bd { display: flex; align-items: center; gap: 5px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .cpv .bd i { width: 7px; height: 7px; border-radius: 50%; background: #2C2C37; }
+  .cpv .bd span { margin-left: 8px; min-width: 0; font: 11px 'Space Mono', monospace; color: var(--dim); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cpv .bb { padding: 12px 12px 14px; } .cpv .hr { height: 92px; border-radius: 10px; background: var(--c); display: grid; place-items: center; font-family: var(--hand); font-weight: 700; font-size: 58px; line-height: 1; color: rgba(255,255,255,.92); }
+  .cpv .tg3 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .cpv .tg3 span { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line2); color: var(--muted); font-size: 12px; }
+
+  /* ---- creative corner: two soft ropes. The pictures drop onto them one by one, then sway very gently; they can still be grabbed and will swing back ---- */
+  .crh.gap { margin-bottom: clamp(52px, 7vw, 88px); }
+  .board { display: flex; flex-direction: column; gap: clamp(14px, 3vw, 30px); }
+  .rope { position: relative; height: clamp(250px, 25vw, 300px); }
+  .rope svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .rope path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .rope .a { stroke: rgba(255,255,255,.12); stroke-width: 3; } .rope .b { stroke: rgba(255,255,255,.22); stroke-width: 3; stroke-dasharray: 2 6; }
+  .pin { position: absolute; left: calc(var(--p) * 100%); top: var(--ly); width: calc(var(--w) * var(--k, 1)); margin-left: calc(var(--w) * var(--k, 1) / -2); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transform: translate(var(--x, 0px), var(--y, 0px)); transition: transform 1s var(--spring); }
+  .pin.drag { transition: none; cursor: grabbing; z-index: 6; }
+  .pc { position: relative; margin: 0; padding: 6px; border-radius: 14px; background: #101016; border: 1px solid var(--line); transform-origin: 50% 0; opacity: 0; transform: translateY(-80px) rotate(calc(var(--r, 0deg) * -2)) scale(.8); transition: transform .95s var(--spring), opacity .35s, border-color .3s, background .4s; }
+  .pin.in .pc { opacity: 1; transform: rotate(calc(var(--r, 0deg) + var(--t, 0deg))); }
+  .board.swing .pin.in .pc { animation: sway var(--sd, 6s) ease-in-out var(--sl, 0s) infinite; }
+  .pin.in:hover .pc, .pin.drag .pc { transform: rotate(var(--t, 0deg)) scale(1.05); border-color: var(--line2); background: color-mix(in srgb, var(--c) 9%, #101016); }
+  .pin.drag .pc { transition: transform .12s linear, border-color .3s; animation: none; }
+  .pc .clip { position: absolute; top: -12px; left: 50%; width: 11px; height: 24px; margin-left: -5.5px; border-radius: 3px; background: #2B2B36; border: 1px solid rgba(255,255,255,.16); z-index: 2; }
+  .pc .pic { aspect-ratio: var(--ar, 1); border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, #14141C); }
+  .pc .pic img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+  .pc .pic svg { width: 28%; min-width: 26px; margin: auto; grid-area: 1 / 1; fill: none; stroke: color-mix(in srgb, var(--c) 60%, #fff); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+  @keyframes sway { 0%, 100% { rotate: -1.7deg; } 50% { rotate: 1.7deg; } }
+  @media (max-width: 860px) { .board { --k: 2; } .rope { height: 210px; } }
+  @media (hover: none) { .cpv { display: none; } }
 
   /* ---- contact: ways to reach me on the left, a message form on the right ---- */
   .ct { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
@@ -225,8 +274,9 @@
   .skip:hover { color: #fff; border-color: rgba(255,255,255,.35); }
   @keyframes skipIn { to { opacity: 1; } }
 
+  @media (min-width: 861px) and (max-width: 980px) { .dev { top: 258px; } }
   @media (max-width: 860px) {
-    .about { grid-template-columns: 1fr; } .pcard { max-width: 360px; }
+    .about { grid-template-columns: 1fr; } .pcard { max-width: 340px; aspect-ratio: 5 / 5.4; min-height: 0; }
     .cs, .ct { grid-template-columns: 1fr; } .cc { height: 580px; } .hero { min-height: 56svh; }
   }
   @media (max-width: 640px) {
@@ -257,10 +307,17 @@
     <div class="cs" id="cs"></div>
   </div></section>
 
+  <section id="clients"><div class="wrap">
+    <div class="cap rv"><span>Clients</span></div>
+    <div class="crh c rv"><h2>Brands I've built with</h2></div>
+    <div class="cmq rv" id="clist"><div class="ctrack" id="ctrack"></div></div>
+  </div></section>
+
   <section id="about"><div class="wrap">
     <div class="cap rv"><span>About</span></div>
     <div class="about">
-      <div class="pcard rv"><span>A</span><small class="mono">Your photo here</small>
+      <div class="pcard rv">
+        <img class="ph" src="about-photo.webp" alt="Ashika in a patterned cardigan in warm evening light" decoding="async">
         <div class="tg pd"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg><span>Product Designer</span></div>
         <div class="tg nm"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg><span>Ashika</span></div></div>
       <div class="copy rv" style="--d:120">
@@ -275,6 +332,11 @@
         </div>
       </div>
     </div>
+  </div></section>
+
+  <section id="creative" style="padding-top: clamp(64px, 9vw, 110px)"><div class="wrap">
+    <div class="crh c gap rv"><h2>My creative corner</h2></div>
+    <div class="board" id="board"></div>
   </div></section>
 
   <section id="testimonials" class="tsec"><div class="wrap">
@@ -358,7 +420,7 @@
 <footer><div class="wrap"><span>© 2026 Ashika Jain</span><a href="#top" data-link>Back to top ↑</a></div></footer>
 
 <div class="toast" id="toast">Email copied — say hi!</div>
-<div class="pv" id="pv"></div>
+<div class="cpv" id="cpv" aria-hidden="true"><div class="bd"><i></i><i></i><i></i><span id="cpu">example.com</span></div><div class="bb"><div class="hr" id="cph"></div><div class="tg3" id="cpt"></div></div></div>
 <div class="intro" id="intro"><iframe src="intro.html" allow="autoplay" title="Intro animation"></iframe><button class="skip mono" id="skip">Skip intro</button></div>
 
 <script>
@@ -448,13 +510,13 @@
 
   /* testimonials (placeholder words, to be replaced with real quotes): the cards drift past on their own; the one in the middle is brightest; hover slows them to a stop */
   { const Q = [0, 1, 2].map(() => ({ q: 'A short, honest line from someone you have worked with goes here, about how it felt to work with you and what changed.', n: 'Name Surname', r: 'Role, Company' })), N = 9, stage = $('#stage');
-    stage.insertAdjacentHTML('beforeend', Array.from({ length: N }, (_, k) => { const t = Q[k % Q.length]; return `<figure class="tcard"><div class="qm"><svg viewBox="0 0 28 22"><path d="M0 22V11C0 4.6 3.6.8 10 0l1 3.2C7.4 4 5.8 5.8 5.6 9H11v13zM15 22V11c0-6.4 3.6-10.2 10-11l1 3.2c-3.6.8-5.2 2.6-5.4 5.8H26v13z"/></svg></div><blockquote>“${t.q}”</blockquote><figcaption class="who"><span class="av">${t.n[0]}</span><div><b>${t.n}</b><span>${t.r}</span></div></figcaption></figure>`; }).join(''));
+    stage.insertAdjacentHTML('beforeend', Array.from({ length: N }, (_, k) => { const t = Q[k % Q.length]; return `<figure class="tcard"><span class="tx"></span><div class="qm"><svg viewBox="0 0 28 22"><path d="M0 22V11C0 4.6 3.6.8 10 0l1 3.2C7.4 4 5.8 5.8 5.6 9H11v13zM15 22V11c0-6.4 3.6-10.2 10-11l1 3.2c-3.6.8-5.2 2.6-5.4 5.8H26v13z"/></svg></div><blockquote>“${t.q}”</blockquote><figcaption class="who"><span class="av">${t.n[0]}</span><div><b>${t.n}</b><span>${t.r}</span></div></figcaption></figure>`; }).join(''));
     const cards = $$('#stage .tcard'); let off = 0, speed = reduced ? 0 : 58, goal = speed, vel = 0, drag = false, lastX = 0, vis = true, cw = 420, step = 448, total = 4032, lt2 = 0;
     const measure = () => { cw = cards[0].offsetWidth; step = cw + 28; total = N * step; }; measure(); addEventListener('resize', measure); addEventListener('load', measure);
     stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') goal = 0; }); stage.addEventListener('pointerleave', () => { goal = reduced ? 0 : 58; });
     stage.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; vel = 0; }); addEventListener('pointerup', () => { drag = false; });
     addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; off -= dx; vel = -dx; });
-    cards.forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); }));
+    cards.forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--px', (e.clientX - r.left) + 'px'); c.style.setProperty('--py', (e.clientY - r.top) + 'px'); }));
     new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(stage);
     (function loop(now) { requestAnimationFrame(loop); const dt = Math.min((now - lt2) / 1000, .05) || .016; lt2 = now; if (!vis || document.hidden) return;
       speed += (goal - speed) * Math.min(1, dt * 3); if (!drag) { off += speed * dt + vel; vel *= .94; if (Math.abs(vel) < .02) vel = 0; }
@@ -469,6 +531,52 @@
       if (!ok) { say('Please fill in all three fields'); return; }
       say('Opening your email app…'); location.href = `mailto:${mail}?subject=${encodeURIComponent('Hello from ' + nm)}&body=${encodeURIComponent(msg + '\n\n— ' + nm + ' (' + em + ')')}`; });
     f.addEventListener('input', e => e.target.classList.remove('bad')); }
+
+  /* ------------------------------------------------ clients (placeholder names and links, to be replaced). Add as many as you like: the pills simply wrap */
+  { const C = [['Client One', ['Fintech', 'Product design', '2025'], 'https://example.com', '#6D4BEF'], ['Client Two', ['Healthcare', 'Design system', '2024'], 'https://example.com', '#3F6BF0'], ['Client Three', ['E-commerce', 'Mobile app', '2024'], 'https://example.com', '#FF7AB6'],
+      ['Client Four', ['SaaS', 'Dashboard', '2023'], 'https://example.com', '#7A3FC9'], ['Client Five', ['Education', 'Web platform', '2023'], 'https://example.com', '#4C7DFF'], ['Client Six', ['Travel', 'Mobile app', '2023'], 'https://example.com', '#5EEAD4'],
+      ['Client Seven', ['Logistics', 'Web app', '2022'], 'https://example.com', '#FFE58A'], ['Client Eight', ['Media', 'Redesign', '2022'], 'https://example.com', '#FF9A3C'], ['Client Nine', ['Retail', 'Design system', '2022'], 'https://example.com', '#B6F23A'], ['Client Ten', ['Wellness', 'Mobile app', '2021'], 'https://example.com', '#8B5CF6']],
+      list = $('#clist'), pv = $('#cpv');
+    const track = $('#ctrack'), item = (c, i, hid) => `<a class="cl" href="${c[2]}" target="_blank" rel="noopener" style="--c:${c[3]}" data-i="${i}"${hid ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="lg">${c[0].replace(/^Client /, '')[0]}</span>${c[0]}</a>`;
+    let setW = 0, copies = 1; const fill = () => { track.innerHTML = C.map((c, i) => item(c, i)).join(''); setW = track.scrollWidth + 14; copies = Math.max(1, Math.ceil(list.clientWidth / setW) + 1); track.innerHTML = Array.from({ length: copies + 1 }, (_, k) => C.map((c, i) => item(c, i, k > 0)).join('')).join(''); bind(); };
+    let off = 0, speed = reduced ? 0 : 42, goal = speed, drag = false, moved = 0, lastX = 0, vis = true, lt = 0, pvOn = false;
+    let tx = 0, ty = 0, x = 0, y = 0;
+    function bind() { if (!fine || reduced) return; $$('.cl').forEach(r => { r.addEventListener('pointerenter', e => { tx = e.clientX; ty = e.clientY; const c = C[+r.dataset.i]; pv.style.setProperty('--c', c[3]); $('#cpu').textContent = c[2].replace(/^https?:\/\//, ''); $('#cph').textContent = c[0].replace(/^Client /, '')[0] || c[0][0]; $('#cpt').innerHTML = c[1].map(t => `<span>${t}</span>`).join(''); if (!pvOn) { x = tx; y = ty; pvOn = true; } pv.classList.add('on'); });
+      r.addEventListener('pointerleave', () => pv.classList.remove('on')); }); }
+    fill(); addEventListener('resize', fill);
+    if (reduced) list.style.overflowX = 'auto';
+    list.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+    list.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') goal = 0; }); list.addEventListener('pointerleave', () => { goal = reduced ? 0 : 42; });
+    list.addEventListener('pointerdown', e => { drag = true; moved = 0; lastX = e.clientX; }); addEventListener('pointerup', () => { drag = false; });
+    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; off -= dx; moved += Math.abs(dx); });
+    list.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } moved = 0; }, true);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(list);
+    (function loop(now) { requestAnimationFrame(loop); const dt = Math.min((now - lt) / 1000, .05) || .016; lt = now; if (!vis || document.hidden) return;
+      speed += (goal - speed) * Math.min(1, dt * 3); if (!drag) off += speed * dt; if (setW) { off = ((off % setW) + setW) % setW; track.style.transform = `translate3d(${(-off).toFixed(1)}px,0,0)`; }
+      x += (tx - x) * .16; y += (ty - y) * .16; if (pvOn) pv.style.transform = `translate3d(${(x + 30).toFixed(1)}px,${(y - 96).toFixed(1)}px,0) rotate(${(clamp((tx - x) * .08, -9, 9) - 3).toFixed(2)}deg)`; })(0);
+  }
+
+  /* ------------------------------------------------ creative corner: pictures hang from two ropes. Put a picture path as the first item (e.g. 'mood-1.jpg'); an empty one shows a placeholder.
+     Each entry: [picture, shape (width/height), colour, tilt, width % of the rope] */
+  { const MOOD = [['', 4 / 5, '#8B5CF6', -3, 13], ['', 1, '#FF7AB6', 2, 12], ['', 5 / 4, '#4C7DFF', -2, 14], ['', 3 / 4, '#FFE58A', 3, 12], ['', 1, '#B6F23A', -2, 13], ['', 4 / 5, '#5EEAD4', 3, 13],
+                   ['', 5 / 4, '#FF9A3C', 2, 14], ['', 4 / 5, '#8B5CF6', -3, 12], ['', 1, '#4C7DFF', 2, 13], ['', 3 / 4, '#FF7AB6', -2, 12], ['', 5 / 4, '#B6F23A', 3, 14], ['', 4 / 5, '#FFE58A', -3, 13]], board = $('#board');
+    let popped = false, per = 0;
+    const ph = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>';
+    function build() {
+      const n = innerWidth <= 860 ? 3 : 6; if (n === per) return; per = n; let z = 10, html = '';
+      for (let r = 0; r < MOOD.length / n; r++) { html += '<div class="rope"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="a" d="M0 10Q50 34 100 10"/><path class="b" d="M0 10Q50 34 100 10"/></svg>';
+        MOOD.slice(r * n, r * n + n).forEach((m, k) => { const pp = (k + .5) / n, i = r * n + k; html += `<div class="pin${popped ? ' in' : ''}" style="--p:${pp.toFixed(3)};--ly:${(10 + 48 * pp * (1 - pp)).toFixed(2)}%;--w:${m[4]}%;--r:${m[3]}deg;--ar:${m[1]};--c:${m[2]};--sd:${(5 + (i % 4) * .8).toFixed(1)}s;--sl:${(-i * .7).toFixed(1)}s"><figure class="pc"><i class="clip"></i><div class="pic">${m[0] ? `<img src="${m[0]}" alt="" loading="lazy" draggable="false">` : ph}</div></figure></div>`; }); html += '</div>'; }
+      board.innerHTML = html;
+      $$('#board .pin').forEach(p => { let sx = 0, sy = 0, ox = 0, oy = 0, lx = 0, down = false;
+        p.addEventListener('pointerdown', e => { if (e.button) return; down = true; sx = e.clientX - ox; sy = e.clientY - oy; lx = e.clientX; try { p.setPointerCapture(e.pointerId); } catch (er) {} p.classList.add('drag'); });
+        p.addEventListener('pointermove', e => { if (!down) return; ox = e.clientX - sx; oy = e.clientY - sy; p.style.setProperty('--x', ox + 'px'); p.style.setProperty('--y', oy + 'px'); p.style.setProperty('--t', clamp((e.clientX - lx) * .9 + parseFloat(p.style.getPropertyValue('--t') || 0) * .6, -12, 12).toFixed(1) + 'deg'); lx = e.clientX; });
+        const up = () => { if (!down) return; down = false; ox = oy = 0; p.classList.remove('drag'); p.style.setProperty('--x', '0px'); p.style.setProperty('--y', '0px'); p.style.setProperty('--t', '0deg'); };        /* let go and it swings back onto the rope */
+        p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up); p.addEventListener('dragstart', e => e.preventDefault()); });
+      if (popped) board.classList.add('swing');
+    }
+    build(); addEventListener('resize', build);
+    /* when the ropes scroll well into view the pictures drop on one by one; once they are all up they start to sway a little */
+    new IntersectionObserver((es, ob) => { if (popped || !es[0].isIntersecting) return; popped = true; ob.disconnect(); const ps = $$('#board .pin'); ps.forEach((p, i) => setTimeout(() => p.classList.add('in'), reduced ? 0 : 200 + i * 340)); setTimeout(() => board.classList.add('swing'), reduced ? 0 : 200 + ps.length * 340 + 900); }, { threshold: .2, rootMargin: '0px 0px -30% 0px' }).observe(board); }
 
   /* the case study cards get a fine dot texture that follows the pointer */
   $$('.cc').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
